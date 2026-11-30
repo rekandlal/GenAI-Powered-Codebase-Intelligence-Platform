@@ -1,4 +1,4 @@
-package com.codeintelligence.backend.exception;
+package com.codeintelligence.backend.exceptions;
 
 import java.time.Instant;
 import java.util.Map;
