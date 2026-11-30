@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 public class UserService {
 
     private final UserRepository userRepository;
-    private final TextEncryptor textEncryptor;
+    private final TextEncryptor tokenEncryptor;
 
     @Transactional(readOnly = true)
     public User requiredById(UUID id){
@@ -24,7 +24,7 @@ public class UserService {
     }
     
     public String decryptAccessToken(User user){
-        return textEncryptor.decrypt(user.getAccessToken());
+        return tokenEncryptor.decrypt(user.getAccessToken());
     }
 
     private static Long toLong(Object value) {
