@@ -93,6 +93,18 @@ public class SecurityConfig {
     }
 
     // OAuth2 Success Handler
+    // @Bean
+    // public AuthenticationSuccessHandler oauth2SuccessHandler(
+    //         @Value("${app.frontend-url}") String frontendUrl) {
+
+    //     SimpleUrlAuthenticationSuccessHandler handler =
+    //             new SimpleUrlAuthenticationSuccessHandler();
+
+    //     handler.setDefaultTargetUrl(frontendUrl);
+
+    //     return handler;
+    // }
+
     @Bean
     public AuthenticationSuccessHandler oauth2SuccessHandler(
             @Value("${app.frontend-url}") String frontendUrl) {
@@ -100,7 +112,10 @@ public class SecurityConfig {
         SimpleUrlAuthenticationSuccessHandler handler =
                 new SimpleUrlAuthenticationSuccessHandler();
 
-        handler.setDefaultTargetUrl(frontendUrl);
+        handler.setDefaultTargetUrl(frontendUrl + "/auth/callback");
+
+        // Always redirect to our frontend callback page
+        handler.setAlwaysUseDefaultTargetUrl(true);
 
         return handler;
     }
