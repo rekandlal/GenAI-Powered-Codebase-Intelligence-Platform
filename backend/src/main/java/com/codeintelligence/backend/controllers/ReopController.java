@@ -1,7 +1,5 @@
 package com.codeintelligence.backend.controllers;
 
-import com.codeintelligence.backend.repository.RepositoryRepository;
-
 import java.util.List;
 import java.util.UUID;
 
@@ -13,32 +11,23 @@ import com.codeintelligence.backend.security.CurrentUser;
 import com.codeintelligence.backend.services.RepoService;
 import com.codeintelligence.backend.dto.IndexStatusResponse;
 import com.codeintelligence.backend.dto.RepositoryResponse;
-import com.codeintelligence.backend.entity.Repository;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-
 
 @RestController 
 @RequiredArgsConstructor 
 @RequestMapping("/api/repos")
 public class ReopController {
     
-    private final RepositoryRepository repositoryRepository;
     private final CurrentUser currentUser;
     private final RepoService repoService;
 
     
-    @GetMapping()
-    public String getMethodName(@RequestParam String param) {
-        return new String();
-    }
-    
+    @GetMapping
     public List<RepositoryResponse> listAllRepo(@RequestParam(name = "refresh", defaultValue = "true") boolean refresh){
 
         UUID userId = currentUser.require().getId();
