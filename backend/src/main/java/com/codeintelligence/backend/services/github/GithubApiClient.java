@@ -38,7 +38,7 @@ public class GithubApiClient {
 
     public List<Map<String, Object>> listUserRepos(String accessToken){
 
-        List<Map<String, Object>> fetch_allRepo = new ArrayList<>();
+        List<Map<String, Object>> allRepo = new ArrayList<>();
 
         // using pagination technique used to fetch only chunck of repos at a time instead fetching all at once
         int page = 1;
@@ -60,14 +60,14 @@ public class GithubApiClient {
                 break;
             }
 
-            fetch_allRepo.addAll(pageRepos);
+            allRepo.addAll(pageRepos);
             if (pageRepos.size() < 100) {
                 break;
             }
             page++;
         }
 
-        return fetch_allRepo;
+        return allRepo;
     }
 
 
