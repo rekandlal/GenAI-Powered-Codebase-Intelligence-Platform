@@ -19,7 +19,7 @@ public class AppConfig {
     }
 
     @Bean(name = "indexingExecutor")
-    Executor indexingExecutor() {
+    Executor indexingExecutor() { // this is async approach better then sync approach
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
 
         executor.setCorePoolSize(2);
@@ -29,6 +29,6 @@ public class AppConfig {
 
         executor.initialize();
 
-        return executor;
+        return executor;      
     }
 }
