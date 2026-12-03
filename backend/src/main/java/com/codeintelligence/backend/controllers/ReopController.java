@@ -9,14 +9,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.codeintelligence.backend.security.CurrentUser;
 import com.codeintelligence.backend.services.RepoService;
+import com.codeintelligence.backend.services.indexing.IndexingService;
 import com.codeintelligence.backend.dto.IndexStatusResponse;
 import com.codeintelligence.backend.dto.RepositoryResponse;
+import com.codeintelligence.backend.entity.Repository;
 
 import lombok.RequiredArgsConstructor;
 
-
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController 
 @RequiredArgsConstructor 
@@ -25,6 +29,7 @@ public class ReopController {
     
     private final CurrentUser currentUser;
     private final RepoService repoService;
+    private final IndexingService indexingService;
 
     
     @GetMapping
@@ -45,13 +50,13 @@ public class ReopController {
         return repoService.toResponse(repoService.requireOwned(id, userId));
     }
 
-    // @PostMapping("/{id}/index")
-    // public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
-    //     UUID userId = currentUser.require().getId();
-    //     Repository repo = indexingService.startIndexing(id, userId);
-    //     indexingService.indexAsync(id, userId);
-    //     return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
-    // }
+    @PostMapping ("/{id}/index")
+    public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
+        UUID userId = currentUser.require().getId();
+        Repository repo = indexingService.startIndexing(id, userId);
+        indexingService.indexAsync(id, userId);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
+    }
 
     @GetMapping("/{id}/status")
     public IndexStatusResponse status(@PathVariable UUID id) {
