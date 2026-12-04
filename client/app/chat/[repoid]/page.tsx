@@ -2,7 +2,7 @@
 
 import { Suspense, use } from "react";
 
-import ChatView from "@/components/chat/chat-view";
+import {ChatView} from "@/components/chat/chat-view";
 import { RequireAuth } from "@/components/providers/require-auth";
 
 function ChatContent({
