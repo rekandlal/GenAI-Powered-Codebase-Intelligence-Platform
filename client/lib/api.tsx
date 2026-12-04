@@ -77,10 +77,7 @@ export class ApiError extends Error {
 
 // Backend base URL
 export function getApiBaseUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_BASE_URL ||
-    "https://genai-powered-codebase-intelligence.onrender.com"
-  );
+  return "";
 }
 
 // GitHub OAuth login URL
