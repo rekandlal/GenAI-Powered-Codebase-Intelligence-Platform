@@ -19,12 +19,6 @@ GenAI Codebase Intelligence connects GitHub repositories to a code-aware assista
 
 The deployed site provides the application interface. GitHub sign-in is required to connect repositories. Repository synchronization, indexing, and chat also depend on the backend, PostgreSQL/pgvector, GitHub OAuth configuration, and OpenRouter credentials being available in the deployed environment. Those live service configurations are not verifiable from this repository, so availability of every backend feature is not guaranteed by the frontend deployment alone.
 
-## Screenshots / Application Preview
-
-The supplied images show the landing/sign-in screen, repository dashboard, workspace overview, indexing progress, and repository chat. The images are attached to the original conversation, but are not present in the repository; GitHub README images need repository paths or externally hosted URLs. No image paths are fabricated here.
-
-> **Screenshot placeholders:** Save the supplied images in `docs/screenshots/` and add their tracked relative paths here. Suggested captions: Landing and GitHub sign-in · Repositories · Workspace overview · Indexing progress · Repository chat.
-
 ## Overview
 
 Exploring an unfamiliar codebase often means following behavior across directories, framework conventions, API layers, and data models. File names and text search help locate exact terms, but they do not reliably surface code that is conceptually related to a question.
